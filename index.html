@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五大聯賽賠率總表 v2 — 計劃</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+HK:wght@500;700;900&family=Noto+Sans+HK:wght@300;400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2ecdd; --paper2:#eae2cf; --ink:#16283a; --ink2:#3d5163;
+  --line:#c8bda3; --line2:rgba(22,40,58,.18);
+  --red:#c8441f; --teal:#0d6e63; --gold:#9a7b2f;
+  --serif:'Noto Serif HK',serif; --sans:'Noto Sans HK',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans); color:var(--ink); line-height:1.65;
+  background:
+    repeating-linear-gradient(0deg, rgba(22,40,58,.035) 0 1px, transparent 1px 28px),
+    radial-gradient(900px 480px at 92% -10%, rgba(200,68,31,.08), transparent 60%),
+    radial-gradient(700px 420px at -8% 108%, rgba(13,110,99,.09), transparent 55%),
+    var(--paper);
+  padding:0 0 64px; position:relative;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.35; z-index:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.08'/></svg>");
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double var(--ink);padding:20px 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.mast b{color:var(--red)}
+.hero{padding:40px 0 14px;display:grid;grid-template-columns:1.45fr .8fr;gap:34px;align-items:end}
+.hero .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--teal);margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,6.4vw,74px);line-height:1.04;margin:0;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{margin:16px 0 0;max-width:36em;font-size:15.5px;color:var(--ink2);font-weight:400}
+.stamp{border:2px solid var(--red);color:var(--red);border-radius:6px;padding:12px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;line-height:1.9;transform:rotate(2.4deg);background:rgba(200,68,31,.05);box-shadow:0 12px 26px -18px rgba(22,40,58,.5)}
+.stamp b{display:block;font-size:20px;letter-spacing:.06em;font-family:var(--serif);font-weight:900}
+.sec{margin-top:42px}
+.sec h2{font-family:var(--serif);font-size:17px;font-weight:700;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+.sec h2 i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.16em}
+.sec .rule{height:1px;background:var(--ink);opacity:.55;margin:8px 0 18px}
+.matrix{width:100%;border-collapse:collapse;font-size:13px;background:rgba(255,255,255,.32)}
+.matrix th,.matrix td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:rgba(22,40,58,.08);font-weight:600;color:var(--ink)}
+.matrix td.m{font-family:var(--serif);font-weight:700;white-space:nowrap}
+.ok{color:var(--teal);font-weight:600}
+.try{color:var(--gold);font-weight:600}
+.no{color:var(--red);font-weight:600}
+.matrix small{display:block;color:var(--ink2);font-weight:400;font-size:11.5px;margin-top:2px;line-height:1.5}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.item{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.item .n{font-family:var(--mono);font-size:12px;color:var(--red);padding-top:3px}
+.item h3{margin:0 0 3px;font-family:var(--serif);font-size:15px;font-weight:700}
+.item p{margin:0;font-size:13.4px;color:var(--ink2)}
+.item p b{color:var(--ink)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.note{border:1px solid var(--line);border-left:4px solid var(--teal);background:rgba(255,255,255,.35);padding:14px 16px;font-size:13px;color:var(--ink2)}
+.note h4{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--teal);font-weight:600}
+.note.red{border-left-color:var(--red)}
+.note.red h4{color:var(--red)}
+.note ul{margin:0;padding-left:18px}
+.note li{margin:4px 0}
+.foot{margin-top:40px;border-top:3px double var(--ink);padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink2)}
+.rv{opacity:0;transform:translateY(10px);animation:rise .55s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.a1{animation-delay:.04s}.a2{animation-delay:.12s}.a3{animation-delay:.2s}.a4{animation-delay:.28s}
+.a5{animation-delay:.36s}.a6{animation-delay:.44s}
+@media (prefers-reduced-motion: reduce){.rv{animation:none;opacity:1;transform:none}}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .flow,.notes{grid-template-columns:1fr}
+  .matrix{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mast rv a1">
+    <div><b>PLAN v2</b> · 五大聯賽賠率總表</div>
+    <div>2026-12-17 · CODY</div>
+  </div>
+  <header class="hero">
+    <div class="rv a2">
+      <div class="eyebrow">賠率 · 波幅 · 陣容 · 天氣</div>
+      <h1>五莊家 <em>初盤 → 尾盤</em><br>波幅比較表</h1>
+      <p>升級現有「五大聯賽賽前數據總表」（同一個 Google Sheet）：bet365、澳博、馬會、皇冠、betfair 五間，主客和／大細波／亞洲讓球盤三個盤口，由最初開賣賠率記到開賽前尾盤，再自動計波幅，加埋近10場、亞盤、陣容比較同天氣。</p>
+    </div>
+    <div class="stamp rv a3">
+      <b>5 × 3 × 2</b>
+      莊家 × 盤口 × (初盤 + 尾盤)<br>＋ 波幅比較 ＋ 投注額比較
+    </div>
+  </header>
+  <section class="sec rv a4">
+    <h2><i>01</i>每個莊家可以拿到幾多？</h2>
+    <div class="rule"></div>
+    <table class="matrix">
+      <thead>
+        <tr><th>莊家</th><th>主客和</th><th>大細波</th><th>亞洲讓球盤</th><th>投注額</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="m">馬會</td>
+          <td class="ok">✓ 做得到<small>官方足球賠率：初盤＋現價每 30 分鐘更新</small></td>
+          <td class="ok">✓ 做得到<small>連盤口線（例：2.5）</small></td>
+          <td class="ok">✓ 做得到<small>連盤口線（例：-1.0）</small></td>
+          <td class="no">—<small>馬會未公開足球彩池投注額</small></td>
+        </tr>
+        <tr>
+          <td class="m">bet365</td>
+          <td class="ok">✓ 做得到<small>經賠率比較網站讀</small></td>
+          <td class="try">△ 會再試<small>而家個來源只列主客和</small></td>
+          <td class="try">△ 會再試<small>同上</small></td>
+          <td class="no">—<small>無公開來源</small></td>
+        </tr>
+        <tr>
+          <td class="m">皇冠</td>
+          <td class="try">△ 會再試</td>
+          <td class="try">△ 會再試</td>
+          <td class="try">△ 會再試</td>
+          <td class="no">—</td>
+        </tr>
+        <tr>
+          <td class="m">澳博</td>
+          <td class="try">△ 會再試<small>網站有反爬蟲，要另找出路</small></td>
+          <td class="try">△ 會再試</td>
+          <td class="try">△ 會再試</td>
+          <td class="no">—</td>
+        </tr>
+        <tr>
+          <td class="m">betfair</td>
+          <td class="try">△ 會再試<small>交易所賠率通常要帳戶</small></td>
+          <td class="try">△ 會再試</td>
+          <td class="try">△ 會再試</td>
+          <td class="no">—<small>要交易所帳戶先有成交量</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="sec rv a5">
+    <h2><i>02</i>做咩步驟</h2>
+    <div class="rule"></div>
+    <div class="flow">
+      <div class="item"><div class="n">1</div><div><h3>賽程（沿用現有）</h3><p>五大聯賽未來 7 日賽程＋開賽時間（香港時間）。</p></div></div>
+      <div class="item"><div class="n">2</div><div><h3>初盤（first seen）</h3><p>每 30 分鐘 snapshot 一次；每個莊家 × 盤口<b>第一次見到</b>嘅賠率，就鎖定做「最初開賣賠率」，之後唔覆蓋。</p></div></div>
+      <div class="item"><div class="n">3</div><div><h3>尾盤（closing）</h3><p>開賽前 2 小時加密到每 10 分鐘 snapshot；<b>開賽前最後一次見到</b>嘅賠率＝尾盤。</p></div></div>
+      <div class="item"><div class="n">4</div><div><h3>波幅比較</h3><p>自動計每一格「初盤 → 尾盤」嘅變化：百分比／點數，另加每場「最大波幅」同方向（升／跌）。</p></div></div>
+      <div class="item"><div class="n">5</div><div><h3>投注額比較</h3><p>欄位預留；搵到來源就填，搵唔到寫「—」（跟隨你嘅指示）。</p></div></div>
+      <div class="item"><div class="n">6</div><div><h3>近10場勝負 ＋ 近10場亞盤</h3><p>改用<b>馬會歷史賽果</b>計（唔使靠搜尋）；計唔到先至用搜尋補，都冇就「—」。</p></div></div>
+      <div class="item"><div class="n">7</div><div><h3>陣容 vs 近3場陣容</h3><p>開賽前約 1 小時攞當日正選；再對比球隊近 3 場陣容（搵到先填，否則「—」）。</p></div></div>
+      <div class="item"><div class="n">8</div><div><h3>天氣（沿用現有）</h3><p>球場開賽時間：氣溫、降雨機會、風速。</p></div></div>
+    </div>
+  </section>
+  <section class="sec rv a6">
+    <h2><i>03</i>範圍 · 測試 · 唔包括</h2>
+    <div class="rule"></div>
+    <div class="notes">
+      <div class="note">
+        <h4>ACCESS</h4>
+        <ul>
+          <li>Google Sheets 已連接（同一個工作簿）</li>
+          <li>會保留現有 39 行同所有舊欄位，新增欄位加在右邊</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h4>TEST INPUTS</h4>
+        <ul>
+          <li>用 12 月 19–20 日英超（Brentford vs Newcastle、Arsenal vs Man Utd）試跑</li>
+          <li>逐項加：先賠率初盤／尾盤＋波幅 → 再近10場／陣容</li>
+        </ul>
+      </div>
+      <div class="note red">
+        <h4>NOT INCLUDED</h4>
+        <ul>
+          <li>唔會出投注建議／評分、唔會落注</li>
+          <li>唔做五大聯賽以外、唔做即場滾球</li>
+          <li>唔會刪除或改動舊有欄位資料</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h4>ASSUMPTIONS</h4>
+        <ul>
+          <li>尾盤＝開賽前最後一次 snapshot（30 分鐘 cadence，開賽前 2 小時加分）</li>
+          <li>搵唔到來源嘅格一律寫「—」，唔會估數</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="foot rv a6">
+    <div class="l">PLAN v2 · 想改任何一格（欄位、莊家、節奏）直接講</div>
+  </div>
+</div>
+</body>
+</html>
